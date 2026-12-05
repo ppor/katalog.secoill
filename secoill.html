@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SE.COILL — Handcrafted Vape Coils &amp; Wholesale</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --bg-page: #f4f4f6;
+      --bg-surface: #ffffff;
+      --bg-dark: #111115;
+      --text-main: #18181b;
+      --text-muted: #52525b;
+      --accent: #7c3aed;
+      --accent-dark: #5b21b6;
+      --accent-soft: rgba(124, 58, 237, 0.1);
+      --border: #e4e4e7;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .top-bar {
+      background: var(--bg-dark);
+      color: #d4d4d8;
+      font-size: 12px;
+      padding: 6px 24px;
+    }
+
+    .top-bar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .nav-main {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: var(--bg-dark);
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-menu a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-menu a:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .nav-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--accent-dark);
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.32);
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero-banner,
+    #produk,
+    #grosir,
+    #order {
+      scroll-margin-top: 84px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(120deg, #171524 0%, #3b0764 55%, #6d28d9 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 40px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .hero-banner-text {
+      max-width: 620px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero-banner h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero-banner p {
+      color: #e9d5ff;
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-light {
+      background: #ffffff;
+      color: #1e1b4b;
+      padding: 11px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-light:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      padding: 11px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.2s ease, transform 0.18s ease;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .hero-brand-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    .hero-brand-box img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #ffffff;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease;
+    }
+
+    .hero-brand-box:hover img {
+      transform: scale(1.04);
+    }
+
+    .usps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .usp-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .usp-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(124, 58, 237, 0.45);
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.08);
+    }
+
+    .usp-card strong {
+      display: block;
+      font-size: 15px;
+      color: var(--bg-dark);
+      margin-bottom: 4px;
+    }
+
+    .usp-card span {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .sec-head h2 {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .sec-head p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .products-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .prod-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .prod-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(124, 58, 237, 0.55);
+      box-shadow: 0 14px 28px rgba(124, 58, 237, 0.12);
+    }
+
+    .prod-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ede9fe;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .prod-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.28s ease;
+    }
+
+    .prod-card:hover .prod-thumb img {
+      transform: scale(1.04);
+    }
+
+    .prod-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .prod-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .prod-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .prod-spec {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .prod-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .prod-price {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+
+    .prod-cta {
+      padding: 7px 14px;
+      border-radius: 7px;
+      background: var(--bg-dark);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      transition: background 0.2s ease;
+    }
+
+    .prod-cta:hover {
+      background: var(--accent);
+    }
+
+    .mid-banner {
+      background: linear-gradient(90deg, #4c1d95, #6d28d9);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .mid-banner h3 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .mid-banner p {
+      font-size: 13.5px;
+      color: #ede9fe;
+    }
+
+    .service-strip {
+      background: var(--bg-dark);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .service-strip strong {
+      display: block;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+
+    .service-strip span {
+      font-size: 12px;
+      color: #a1a1aa;
+    }
+
+    .cat-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .cat-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .cat-box:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 24px rgba(124, 58, 237, 0.1);
+    }
+
+    .cat-box h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .cat-box p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .cat-box a {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+
+    footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--accent-dark);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* === ANIMASI SETIAP KLIK === */
+    .click-target {
+      position: relative;
+      overflow: hidden;
+    }
+
+    @keyframes clickBounce {
+      0%   { transform: scale(1); }
+      35%  { transform: scale(0.95); }
+      75%  { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    .is-clicked {
+      animation: clickBounce 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .click-ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(124, 58, 237, 0.28);
+      transform: scale(0);
+      animation: rippleExpand 0.55s ease-out forwards;
+      pointer-events: none;
+    }
+
+    .btn-light .click-ripple,
+    .nav-btn .click-ripple,
+    .prod-cta .click-ripple {
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    @keyframes rippleExpand {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    @keyframes sectionHighlight {
+      0% {
+        opacity: 0.45;
+        transform: translateY(-14px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-focus {
+      animation: sectionHighlight 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @media (max-width: 980px) {
+      .products-4,
+      .usps-grid,
+      .service-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .products-4,
+      .usps-grid,
+      .service-strip,
+      .cat-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <span>SE.COILL Official Catalog &bull; Malang, East Java</span>
+      <span>Tokopedia &bull; TikTok Shop &bull; Instagram @daffafdh_</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav-main">
+      <a class="brand click-target" href="#home">
+        <img src="BRAND.jpeg" alt="Logo SE.COILL" />
+        <span>SE<span>.</span>COILL</span>
+      </a>
+      <nav class="nav-menu">
+        <a class="click-target" href="#home">Home</a>
+        <a class="click-target" href="#produk">Produk</a>
+        <a class="click-target" href="#grosir">Grosir</a>
+        <a class="click-target" href="#order">Order</a>
+      </nav>
+      <a class="nav-btn click-target" href="#order">Order Sekarang</a>
+    </div>
+  </header>
+
+  <main class="container" id="home">
+    <section class="hero-banner">
+      <div class="hero-banner-text">
+        <span class="hero-tag">SE.COILL &bull; Malang</span>
+        <h1>4 Varian Coil Andalan untuk Harian &amp; Partner Store.</h1>
+        <p>
+          Menghadirkan varian Baby Alien 3mm (SEE, FEE, ZEE) seharga Rp 27.000 dan Fused 3mm (AMA) seharga Rp 30.000 dengan karakter rasa yang terukur di tiap varian.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-light click-target" href="#produk">Lihat 4 Produk</a>
+          <a class="btn-outline click-target" href="#grosir">Wholesale / Vape Store</a>
+        </div>
+      </div>
+      <div class="hero-brand-box click-target">
+        <img src="BRAND.jpeg" alt="Logo Brand SE.COILL" />
+      </div>
+    </section>
+
+    <section class="usps-grid">
+      <div class="usp-card click-target">
+        <strong>Presisi &amp; Rapi</strong>
+        <span>Gulungan terukur untuk performa rasa yang konsisten.</span>
+      </div>
+      <div class="usp-card click-target">
+        <strong>Siap Pakai</strong>
+        <span>Cocok untuk kebutuhan harian maupun stok etalase toko.</span>
+      </div>
+      <div class="usp-card click-target">
+        <strong>Multi-Channel</strong>
+        <span>Tersedia di Tokopedia dan TikTok Shop.</span>
+      </div>
+      <div class="usp-card click-target">
+        <strong>Dukungan Grosir</strong>
+        <span>Harga mitra kompetitif dengan pengiriman dari Malang.</span>
+      </div>
+    </section>
+
+    <section id="produk">
+      <div class="sec-head">
+        <div>
+          <h2>Katalog Produk SE.COILL</h2>
+          <p>Pilih varian sesuai karakter rasa yang kamu cari.</p>
+        </div>
+      </div>
+
+      <div class="products-4">
+        <article class="prod-card click-target">
+          <div>
+            <div class="prod-thumb">
+              <img src="see.jpeg" alt="SEE - Baby Alien 3mm" />
+            </div>
+            <span class="prod-badge">Baby Alien 3mm</span>
+            <h3 class="prod-title">SEE</h3>
+            <p class="prod-desc">All-rounder — dapat semua layer flavor, manis pas, dan throat hit seimbang.</p>
+            <div class="prod-spec">*Karakter: All Layer &bull; Manis &bull; TH</div>
+          </div>
+          <div class="prod-bottom">
+            <span class="prod-price">Rp 27.000</span>
+            <a class="prod-cta click-target" href="#order">Order</a>
+          </div>
+        </article>
+
+        <article class="prod-card click-target">
+          <div>
+            <div class="prod-thumb">
+              <img src="fee.jpeg" alt="FEE - Baby Alien 3mm" />
+            </div>
+            <span class="prod-badge">Baby Alien 3mm</span>
+            <h3 class="prod-title">FEE</h3>
+            <p class="prod-desc">Sweetness boost — menonjolkan rasa manis liquid agar lebih keluar dan tebal.</p>
+            <div class="prod-spec">*Karakter: Manis Boost</div>
+          </div>
+          <div class="prod-bottom">
+            <span class="prod-price">Rp 27.000</span>
+            <a class="prod-cta click-target" href="#order">Order</a>
+          </div>
+        </article>
+
+        <article class="prod-card click-target">
+          <div>
+            <div class="prod-thumb">
+              <img src="zee.jpeg" alt="ZEE - Baby Alien 3mm" />
+            </div>
+            <span class="prod-badge">Baby Alien 3mm</span>
+            <h3 class="prod-title">ZEE</h3>
+            <p class="prod-desc">Throat hit &amp; layer — fokus pada sensasi TH yang tegas dengan separasi layer jelas.</p>
+            <div class="prod-spec">*Karakter: TH &bull; Layer</div>
+          </div>
+          <div class="prod-bottom">
+            <span class="prod-price">Rp 27.000</span>
+            <a class="prod-cta click-target" href="#order">Order</a>
+          </div>
+        </article>
+
+        <article class="prod-card click-target">
+          <div>
+            <div class="prod-thumb">
+              <img src="ama.jpeg" alt="AMA - Fused 3mm" />
+            </div>
+            <span class="prod-badge">Fused 3mm</span>
+            <h3 class="prod-title">AMA</h3>
+            <p class="prod-desc">Manis &amp; mletek — sensasi mletek dan rasa manis yang kuat.</p>
+            <div class="prod-spec">*Karakter: Manis &bull; Mletek</div>
+          </div>
+          <div class="prod-bottom">
+            <span class="prod-price">Rp 30.000</span>
+            <a class="prod-cta click-target" href="#order">Order</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="mid-banner" id="grosir">
+      <div>
+        <h3>Pembelian Wholesale / Ke Vape Store?</h3>
+        <p>Hubungi email resmi wholesale kami di <strong>secoillproduction@gmail.com</strong> untuk penawaran dan pasokan toko.</p>
+      </div>
+      <a class="btn-light click-target" href="mailto:secoillproduction@gmail.com?subject=Wholesale%20%2F%20Vape%20Store%20SE.COILL">Email Wholesale</a>
+    </section>
+
+    <section class="service-strip">
+      <div>
+        <strong>Pengiriman dari Malang</strong>
+        <span>Mendukung pengiriman reguler, kargo, dan lokal.</span>
+      </div>
+      <div>
+        <strong>Kualitas Terkontrol</strong>
+        <span>Dicek sebelum dikemas untuk menjaga konsistensi.</span>
+      </div>
+      <div>
+        <strong>Harga Grosir Jelas</strong>
+        <span>Menyesuaikan kebutuhan stok toko mitra.</span>
+      </div>
+      <div>
+        <strong>Respon Cepat</strong>
+        <span>Koordinasi wholesale &amp; vape store via email.</span>
+      </div>
+    </section>
+
+    <section class="cat-3" id="order">
+      <div class="cat-box click-target">
+        <h3>Tokopedia</h3>
+        <p>Belanja satuan produk SE.COILL di toko resmi Tokopedia.</p>
+        <a href="https://www.tokopedia.com/secoill" target="_blank" rel="noopener noreferrer">Buka Tokopedia &rarr;</a>
+      </div>
+      <div class="cat-box click-target">
+        <h3>TikTok Shop</h3>
+        <p>Cek katalog dan promo aktif di TikTok Shop SE.COILL.</p>
+        <a href="https://vt.tiktok.com/ZSst76NdK/?page=Mall" target="_blank" rel="noopener noreferrer">Buka TikTok Shop &rarr;</a>
+      </div>
+      <div class="cat-box click-target">
+        <h3>Wholesale &amp; Vape Store</h3>
+        <p>Pembelian wholesale atau pasokan ke vape store via email.</p>
+        <a href="mailto:secoillproduction@gmail.com?subject=Wholesale%20%2F%20Vape%20Store%20SE.COILL">secoillproduction@gmail.com &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-brand">
+        <img src="BRAND.jpeg" alt="Logo SE.COILL" />
+        <strong>SE.COILL</strong> &bull; Malang, East Java
+      </span>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/daffafdh_/" target="_blank" rel="noopener noreferrer">Instagram @daffafdh_</a>
+        <span>secoillproduction@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll(".click-target").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        el.classList.remove("is-clicked");
+        void el.offsetWidth;
+        el.classList.add("is-clicked");
+
+        const rect = el.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const ripple = document.createElement("span");
+        ripple.className = "click-ripple";
+        ripple.style.width = ripple.style.height = `${size}px`;
+        ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+        ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+
+        el.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+      });
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (e) => {
+        const targetId = anchor.getAttribute("href");
+        const targetEl = document.querySelector(targetId);
+        if (!targetEl) return;
+
+        e.preventDefault();
+        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+
+        targetEl.classList.remove("section-focus");
+        void targetEl.offsetWidth;
+        targetEl.classList.add("section-focus");
+      });
+    });
+  </script>
+</body>
+</html>
